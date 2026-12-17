@@ -1,12 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidarshana Mendis | Senior Full-Stack Software Engineer</title>
+<meta name="description" content="Vidarshana Mendis – Senior Full-Stack Software Engineer (Java, Spring Boot, Node.js, React, AWS) based in Colombo, Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #3fb950;
+    --tag-bg: rgba(88,166,255,.1);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff;
+      --panel: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-2: #1a7f37;
+      --tag-bg: rgba(9,105,218,.08);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 40px; }
+  .prompt { font-family: "JetBrains Mono", monospace; color: var(--accent-2); font-size: 14px; margin-bottom: 10px; }
+  h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; }
+  .role { font-size: 18px; color: var(--muted); margin-top: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .links a, .btn {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 6px;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn { background: var(--accent); border-color: var(--accent); color: #fff !important; font-weight: 500; }
+  .btn:hover { opacity: .9; }
+
+  /* Sections */
+  section { margin-bottom: 44px; }
+  h2 {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  h2::before { content: "// "; color: var(--muted); }
+  .summary { color: var(--text); font-size: 16px; }
+
+  /* Skills */
+  .skills { display: grid; gap: 12px; }
+  .skill-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
+  .skill-row .label { color: var(--muted); font-size: 14px; padding-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Experience */
+  .job { border-left: 2px solid var(--border); padding-left: 20px; margin-bottom: 30px; position: relative; }
+  .job::before {
+    content: ""; position: absolute; left: -6px; top: 7px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-2);
+  }
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job h3 { font-size: 17px; font-weight: 600; }
+  .date { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+  .company { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  ul.points { padding-left: 18px; }
+  ul.points li { margin-bottom: 5px; }
+  ul.points li::marker { color: var(--accent); }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .card p { font-size: 14px; flex: 1; margin-bottom: 14px; }
+
+  /* Education / Certs */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .item h3 { font-size: 16px; font-weight: 600; }
+  .item p { font-size: 14px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--border); padding-top: 24px; text-align: center; color: var(--muted); font-size: 13px; font-family: "JetBrains Mono", monospace; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 36px 18px 60px; }
+    h1 { font-size: 32px; }
+    .skill-row { grid-template-columns: 1fr; gap: 6px; }
+    .projects, .two-col { grid-template-columns: 1fr; }
+  }
+  @media print {
+    :root { --bg:#fff; --panel:#fff; --text:#000; --muted:#444; --border:#ccc; }
+    .links .btn { display: none; }
+    .wrap { padding: 0; }
+  }
+</style>
 </head>
 <body>
-    <h1>Hello world</h1>
-    <p>testing</p>
+<div class="wrap">
+
+  <header>
+    <div class="prompt">$ whoami</div>
+    <h1>Vidarshana Mendis</h1>
+    <div class="role">Senior Full-Stack Software Engineer · Colombo, Sri Lanka</div>
+    <div class="links">
+      <a href="mailto:vidarshanamendis@gmail.com">✉ vidarshanamendis@gmail.com</a>
+      <a href="https://linkedin.com/in/vidarshana-mendis" target="_blank" rel="noopener">in/vidarshana-mendis</a>
+      <a class="btn" href="VidarshanaMendis.pdf" download>↓ Download PDF</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p class="summary">
+      Senior Full-Stack Engineer with 7 years of experience building scalable, high-traffic web applications serving
+      100,000+ active users. I work across Java, Spring Boot, Node.js, React and Angular, architect microservices, and deploy on AWS.
+      I mentor engineers, drive technical decisions from design to production, and focus on performance and reliability at scale.
+    </p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-row"><div class="label">Languages</div><div class="tags">
+        <span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">SQL</span>
+      </div></div>
+      <div class="skill-row"><div class="label">Frameworks</div><div class="tags">
+        <span class="tag">Spring Boot</span><span class="tag">Node.js</span><span class="tag">GraphQL</span><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Angular</span>
+      </div></div>
+      <div class="skill-row"><div class="label">Databases</div><div class="tags">
+        <span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">MongoDB</span><span class="tag">Elasticsearch</span>
+      </div></div>
+      <div class="skill-row"><div class="label">Cloud &amp; DevOps</div><div class="tags">
+        <span class="tag">AWS</span><span class="tag">Serverless</span><span class="tag">Docker</span><span class="tag">Jenkins CI/CD</span><span class="tag">Kafka</span><span class="tag">Linux</span>
+      </div></div>
+      <div class="skill-row"><div class="label">Testing</div><div class="tags">
+        <span class="tag">JUnit</span><span class="tag">Jest</span><span class="tag">Cypress</span><span class="tag">Postman</span><span class="tag">Grafana K6</span><span class="tag">JMeter</span>
+      </div></div>
+      <div class="skill-row"><div class="label">Practices</div><div class="tags">
+        <span class="tag">Microservices</span><span class="tag">REST &amp; GraphQL APIs</span><span class="tag">Event-Driven Systems</span><span class="tag">Performance Testing</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Senior Software Engineer → Associate Technical Lead</h3>
+        <span class="date">Aug 2022 – Present</span>
+      </div>
+      <div class="company">Sysco LABS · Colombo</div>
+      <ul class="points">
+        <li>Lead full-stack development of <strong>Sysco Shop</strong>, the flagship e-commerce platform (React + microservices) serving 100,000+ active users.</li>
+        <li>Architect synchronous and asynchronous REST and GraphQL services using Spring Boot, Node.js and AWS serverless.</li>
+        <li>Author architecture designs for new initiatives and present them to engineering and senior leadership.</li>
+        <li>Lead major feature delivery while mentoring junior engineers and conducting code reviews.</li>
+        <li>Run performance testing with Grafana K6 and resolve the root causes of endpoint failures.</li>
+        <li>Built a Python Argo ETL pipeline from PostgreSQL to Elasticsearch to improve in-app search.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Software Engineer → Senior Software Engineer</h3>
+        <span class="date">Feb 2020 – Aug 2022</span>
+      </div>
+      <div class="company">CodeGen International · Colombo</div>
+      <ul class="points">
+        <li>Full-stack engineer on <strong>TravelBox</strong>, an end-to-end travel booking platform (Java, Angular) for major travel clients.</li>
+        <li>Integrated Viator, Expedia and Hotelbeds booking APIs into the core reservation system.</li>
+        <li>Built Spring Boot microservices with an Angular frontend, plus SOAP services on J2EE.</li>
+        <li>Led the production database migration from Oracle to MariaDB, including schema conversion and query optimization.</li>
+        <li>Improved tour-search response times with JCS caching, validated through JMeter load testing.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Software Engineering Intern</h3>
+        <span class="date">Jun 2018 – Dec 2018</span>
+      </div>
+      <div class="company">CodeGen International · Colombo</div>
+      <ul class="points">
+        <li>Built R&amp;D data pipelines and applied NLP/ML to extract entities and relationships from crawled data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Sysco Shop – Microservices E-Commerce</h3>
+        <div class="meta">Sysco LABS · 2022 – Present</div>
+        <p>React/Redux Saga frontend, GraphQL gateway/BFF, Kafka and SQS pipelines, and Okta SSO for a platform serving 100,000+ users.</p>
+        <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">GraphQL</span><span class="tag">Kafka</span><span class="tag">React</span></div>
+      </div>
+      <div class="card">
+        <h3>Argo ETL Pipeline</h3>
+        <div class="meta">Sysco LABS · 2024</div>
+        <p>Python ETL loading purchase history from PostgreSQL into Elasticsearch via S3 staging, scheduled with Argo workflows for faster search.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Elasticsearch</span><span class="tag">AWS Glue</span><span class="tag">Argo</span></div>
+      </div>
+      <div class="card">
+        <h3>TravelBox – Travel Booking Platform</h3>
+        <div class="meta">CodeGen International · 2020 – 2022</div>
+        <p>Full-lifecycle booking for flights, hotels, tours and cruises, with host-to-host (H2H) integrations to Expedia, Hotelbeds and Viator.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Angular</span><span class="tag">Spring MVC</span><span class="tag">Oracle</span></div>
+      </div>
+      <div class="card">
+        <h3>Travel Companion – Mobile Backend</h3>
+        <div class="meta">CodeGen International · 2021</div>
+        <p>Microservice backend with a content-processing scheduler, an Elasticsearch completion suggester and a search indexer.</p>
+        <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Elasticsearch</span><span class="tag">Kafka</span><span class="tag">MariaDB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education &amp; Certifications</h2>
+    <div class="two-col">
+      <div class="item">
+        <h3>B.Sc. (Hons) Engineering – Computer Science &amp; Engineering</h3>
+        <p>University of Moratuwa · 2015 – 2020<br>Second Upper Class Honours</p>
+      </div>
+      <div class="item">
+        <h3>AWS Certified Solutions Architect – Associate</h3>
+        <p>SAA-C03 · December 2024<br>
+          <a href="https://www.credly.com/badges/eeff0f31-8b55-4499-8fe9-ca28208f6e89/public_url" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Vidarshana Mendis</footer>
+</div>
 </body>
 </html>
